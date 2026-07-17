@@ -10,7 +10,7 @@ export const NotificationProvider = ({ children }: { children: React.ReactNode }
     if (!keycloak.authenticated || !keycloak.tokenParsed?.email) return;
 
     const email = keycloak.tokenParsed.email;
-    const wsUrl = 'wss://g02.cpo2026.it/ws';
+    const wsUrl = import.meta.env.VITE_WS_URL || 'wss://g02.cpo2026.it/ws';
 
     const client = new Client({
       brokerURL: wsUrl,
